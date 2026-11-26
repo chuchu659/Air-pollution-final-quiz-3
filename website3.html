@@ -1,0 +1,542 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER | Air Pollution Quiz</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ padding:20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:
+ radial-gradient(circle at 15% 20%,#7137b8,transparent 40%),
+ radial-gradient(circle at 85% 80%,#283b9b,transparent 40%),
+ #090817;
+}
+
+.container{
+ width:100%;
+ max-width:650px;
+ padding:28px;
+ border:1px solid #ffffff35;
+ border-radius:25px;
+ background:#ffffff12;
+ backdrop-filter:blur(15px);
+ box-shadow:0 15px 60px #0008;
+}
+
+.logo{
+ font-size:14px;
+ letter-spacing:7px;
+ color:#d6b8ff;
+ font-weight:bold;
+}
+
+.tag{
+ font-size:11px;
+ letter-spacing:3px;
+ color:#b6a0db;
+ margin-top:8px;
+}
+
+h1{
+ font-size:38px;
+ line-height:1.1;
+ margin:30px 0 15px;
+}
+
+p{
+ color:#c7bddc;
+ line-height:1.7;
+}
+
+.highlight{color:#d3a5ff}
+
+button{
+ width:100%;
+ padding:16px;
+ margin:7px 0;
+ border:1px solid #ffffff30;
+ border-radius:13px;
+ background:#ffffff12;
+ color:white;
+ text-align:left;
+ cursor:pointer;
+ font-size:14px;
+ transition:.2s;
+}
+
+button:hover{
+ background:#ffffff28;
+ transform:translateY(-2px);
+}
+
+button:disabled{
+ cursor:not-allowed;
+ opacity:.8;
+}
+
+.primary{
+ background:linear-gradient(100deg,#9b5de5,#6657d9);
+ border:0;
+ text-align:center;
+ font-weight:bold;
+}
+
+.levels{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:25px;
+}
+
+.levels button{min-height:130px}
+
+.levels strong{
+ display:block;
+ font-size:20px;
+ margin:13px 0;
+ color:#e4caff;
+}
+
+.levels small{color:#c7bddc}
+
+.hidden{display:none}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ color:#c7bddc;
+ font-size:12px;
+ margin:25px 0 12px;
+ letter-spacing:1px;
+}
+
+.progress{
+ height:8px;
+ background:#ffffff20;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.bar{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#d77bff,#8172ff);
+ transition:.4s;
+}
+
+.question{
+ font-size:21px;
+ line-height:1.5;
+ margin:28px 0;
+}
+
+.correct{
+ background:#17664b;
+ border-color:#5bffc0;
+}
+
+.wrong{
+ background:#762b50;
+ border-color:#ff80bd;
+}
+
+.feedback{
+ min-height:25px;
+ margin:15px 0;
+ font-weight:bold;
+}
+
+.score{
+ font-size:70px;
+ font-weight:bold;
+ color:#d3a5ff;
+ margin:20px 0;
+}
+
+footer{
+ text-align:center;
+ font-size:10px;
+ letter-spacing:2px;
+ color:#9989b9;
+ margin-top:30px;
+}
+
+@media(max-width:420px){
+ .container{padding:20px}
+ h1{font-size:32px}
+ .question{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">A E T H E R</div>
+<div class="tag">AIR POLLUTION • QUIZ EXPERIENCE</div>
+
+<section id="home">
+
+<h1>THE AIR<br>WE <span class="highlight">BREATHE.</span></h1>
+
+<p>
+Explore the science of air pollution.
+Test your knowledge through two levels
+and discover how much you know.
+</p>
+
+<div class="levels">
+
+<button onclick="start('easy')">
+LEVEL 01
+<strong>EASY</strong>
+<small>6 questions • Beginner</small>
+</button>
+
+<button onclick="start('hard')">
+LEVEL 02
+<strong>HARD</strong>
+<small>6 questions • Advanced</small>
+</button>
+
+</div>
+</section>
+
+<section id="quiz" class="hidden">
+
+<div class="top">
+<span id="level"></span>
+<span id="counter"></span>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div class="feedback" id="feedback"></div>
+
+<button class="primary" id="next" onclick="next()" disabled>
+NEXT →
+</button>
+
+<button onclick="home()">BACK TO HOME</button>
+
+</section>
+
+<section id="result" class="hidden">
+
+<div class="tag">YOUR RESULTS</div>
+<h1 id="heading">WELL DONE!</h1>
+<div class="score" id="score"></div>
+<p id="message"></p>
+
+<button class="primary" onclick="home()">PLAY AGAIN</button>
+
+</section>
+
+<footer>AETHER • BREATHE KNOWLEDGE</footer>
+
+</div>
+
+<script>
+
+const data={
+
+easy:[
+
+[
+"What is the major source of carbon monoxide (CO) production?",
+[
+"Complete burning of fossil fuels",
+"Incomplete burning of fossil fuels",
+"Photosynthesis",
+"Evaporation of water"
+],1
+],
+
+[
+"Carbon monoxide reduces the oxygen-carrying capacity of blood by forming:",
+[
+"Carboxyhaemoglobin",
+"Oxyhaemoglobin",
+"Chlorophyll",
+"Haematin"
+],0
+],
+
+[
+"Which of the following is NOT a common source of CFC emissions?",
+[
+"Refrigerators",
+"Air conditioners",
+"Some aerosol products",
+"Solar panels"
+],3
+],
+
+[
+"Which gas is commonly released during the burning of biomass and fossil fuels?",
+[
+"Oxygen",
+"Methane",
+"Helium",
+"Neon"
+],1
+],
+
+[
+"Which gas is a major contributor to the greenhouse effect?",
+[
+"Carbon dioxide",
+"Argon",
+"Neon",
+"Hydrogen"
+],0
+],
+
+[
+"Which atmospheric layer contains the ozone layer?",
+[
+"Troposphere",
+"Stratosphere",
+"Mesosphere",
+"Thermosphere"
+],1
+
+]
+
+],
+
+hard:[
+
+[
+"Why do CFCs remain in the atmosphere for a long time?",
+[
+"They dissolve immediately in rain",
+"They have relatively long atmospheric lifetimes",
+"They are rapidly absorbed by plants",
+"They turn into oxygen"
+],1
+],
+
+[
+"Which pollutant is formed when sunlight acts on nitrogen oxides and hydrocarbons?",
+[
+"Photochemical smog",
+"Pure oxygen",
+"Water vapour",
+"Natural nitrogen"
+],0
+],
+
+[
+"Which acid is mainly formed when sulphur dioxide reacts with oxygen and water in the atmosphere?",
+[
+"Hydrochloric acid",
+"Sulphuric acid",
+"Nitric acid",
+"Carbonic acid"
+],1
+],
+
+[
+"Which of these is a secondary air pollutant?",
+[
+"Carbon monoxide released directly from vehicles",
+"Photochemical smog",
+"Unburnt coal dust",
+"Carbon dioxide from combustion"
+],1
+],
+
+[
+"Which pair of gases is strongly associated with acid rain formation?",
+[
+"Oxygen and hydrogen",
+"Sulphur dioxide and nitrogen oxides",
+"Nitrogen and helium",
+"Argon and neon"
+],1
+],
+
+[
+"How can deforestation contribute to an increase in atmospheric carbon dioxide?",
+[
+"It increases the rate of photosynthesis",
+"It reduces the number of trees available to absorb carbon dioxide",
+"It converts carbon dioxide into oxygen",
+"It prevents fossil fuel combustion"
+],1
+
+]
+
+]
+
+};
+
+let questions=[];
+let index=0;
+let score=0;
+let locked=false;
+
+function show(id){
+
+ ["home","quiz","result"].forEach(x=>{
+  document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
+
+}
+
+function home(){
+ show("home");
+}
+
+function start(level){
+
+ questions=data[level];
+ index=0;
+ score=0;
+
+ document.getElementById("level").textContent=
+ level==="easy"?"LEVEL 01 • EASY":"LEVEL 02 • HARD";
+
+ show("quiz");
+ render();
+
+}
+
+function render(){
+
+ locked=false;
+
+ let q=questions[index];
+
+ document.getElementById("counter").textContent=
+ "QUESTION "+(index+1)+" / 6";
+
+ document.getElementById("bar").style.width=
+ (index/6*100)+"%";
+
+ document.getElementById("question").textContent=q[0];
+
+ document.getElementById("feedback").textContent="";
+
+ let nextButton=document.getElementById("next");
+
+ nextButton.disabled=true;
+ nextButton.textContent=index===5?"VIEW RESULTS →":"NEXT →";
+
+ let area=document.getElementById("options");
+ area.innerHTML="";
+
+ ["A","B","C","D"].forEach((letter,i)=>{
+
+  let btn=document.createElement("button");
+
+  btn.className="option";
+  btn.textContent=letter+". "+q[1][i];
+
+  btn.onclick=()=>choose(i,btn);
+
+  area.appendChild(btn);
+
+ });
+
+}
+
+function choose(choice,button){
+
+ if(locked)return;
+
+ locked=true;
+
+ let correct=questions[index][2];
+
+ let buttons=document.querySelectorAll(".option");
+
+ buttons.forEach((b,i)=>{
+
+  b.disabled=true;
+
+  if(i===correct){
+   b.classList.add("correct");
+  }
+
+ });
+
+ let feedback=document.getElementById("feedback");
+
+ if(choice===correct){
+
+  score++;
+
+  feedback.textContent="✦ CORRECT ANSWER!";
+  feedback.style.color="#75ffc1";
+
+ }else{
+
+  button.classList.add("wrong");
+
+  feedback.textContent=
+  "NOT QUITE! Correct answer: "+
+  ["A","B","C","D"][correct];
+
+  feedback.style.color="#ff9acb";
+
+ }
+
+ document.getElementById("bar").style.width=
+ ((index+1)/6*100)+"%";
+
+ document.getElementById("next").disabled=false;
+
+}
+
+function next(){
+
+ if(!locked)return;
+
+ if(index<5){
+
+  index++;
+  render();
+
+ }else{
+
+  let percentage=Math.round(score/6*100);
+
+  document.getElementById("score").textContent=
+  score+"/6";
+
+  document.getElementById("heading").textContent=
+  percentage>=80?"EXCELLENT!":
+  percentage>=50?"GREAT EFFORT!":"KEEP LEARNING!";
+
+  document.getElementById("message").textContent=
+  "You scored "+percentage+"%. You answered "+
+  score+" out of 6 questions correctly.";
+
+  show("result");
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
